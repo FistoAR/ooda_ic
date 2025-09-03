@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>OODA BOND Digital Catalogue</title>
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- External JS dependencies -->
+  <script type="text/javascript" src="assets/js/jquery-2.0.3.min.js"></script>
+  <script type="text/javascript" src="assets/js/underscore-min.js"></script>
+  <script type="text/javascript" src="assets/js/backbone-min.js"></script>
+
+  <!-- Turn.js UI Kit -->
+  <script type="text/javascript" src="assets/js/turn.min.js"></script>
+
+  <!-- App dependencies -->
+  <script type="text/javascript" src="assets/js/app.js"></script>
+
+
+  <!-- External CSS dependencies -->
+  <link type="text/css" rel="stylesheet" href="assets/css/font-awesome.min.css">
+  </link>
+
+
+  <!-- App CSS dependencies -->
+  <link type="text/css" rel="stylesheet" href="./assets/css/main.css">
+  </link>
+
+  <!--  CSS dependencies -->
+  <link type="text/css" rel="stylesheet" href="./assets/css/lightbox.css">
+  </link>
+
+
+  <!------ Fontawesome link  ------->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Akaya+Telivigala&family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Tilt+Neon&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="./assets/css/cataloguemain.css">
+
+  <!-- Favicon icon -->
+  <link rel="icon" href="../assets/images/Airlock-Logo.gif" type="image/x-icon">
+
+  <!-- Fontawesome icon  -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">  
+
+  <link rel="stylesheet" href="style.css">
+
+  <style type="text/css">
+    .page-1 .s1 {
+      -webkit-transform: translateY(100px);
+      -webkit-transition: all 1.5s;
+      opacity: 0;
+    }
+
+    .page-1 .s2 {
+      -webkit-transform: translateY(100px);
+      -webkit-transition: all 1s;
+      -webkit-transition-delay: 0.5s;
+      opacity: 0;
+      font-family: 'Carrois Gothic SC', sans-serif;
+      font-style: normal;
+      font-weight: 400;
+      font-size: 40px;
+      text-align: center;
+      color: white;
+    }
+
+    .page-1.animation-on .s1 {
+      -webkit-transform: translateY(0px);
+      opacity: 1;
+    }
+
+    .page-1.animation-on .s2 {
+      -webkit-transform: translateY(0px);
+      opacity: 1;
+    }
+  </style>
+</head>
+
+<body>
+
+
+  <!-- ***************************************************** DC started *************************************************-->
+
+  <div class="catalog-app">
+    <div id="viewer">
+
+      <button id="navToggle" class="nav-toggle-btn" aria-label="Toggle menu" aria-expanded="false">
+        <span class="hamburger-icon">
+          <span class="hamburger-bar bar1"></span>
+          <span class="hamburger-bar bar2"></span>
+          <span class="hamburger-bar bar3"></span>
+        </span>
+      </button>
+      <!-- Overlay -->
+      <div id="navOverlay" class="nav-overlay"></div>
+      <!-- Floating Table of Contents Nav -->
+      <nav id="tocNav" class="toc-floating" aria-label="Table of Contents">
+        <div class="toc-title">Table of contents</div>
+        <ul class="toc-list">
+          <!-- <li class="tb-link" data-page="1"><a> HOME</a></li>
+          <li class="tb-link" data-page="2"><a> LIST OF SERVICES</a></li>
+          <li class="tb-link" data-page="7" data-audio-path="../audios/about_us.mp3"><a> ABOUT US</a></li>
+          <li class="tb-link" data-page="8" data-audio-path="../audios/growth_story.mp3"><a> GROWTH STORY</a></li>
+          <li class="tb-link" data-page="9" data-audio-path="../audios/industry_solution.mp3"><a> INDUSTRY SOLUTION</a>
+          </li>
+          <li class="tb-link" data-page="10" data-audio-path="../audios/applications.mp3"><a> APPLICATIONS</a></li>
+          <li class="tb-link" data-page="11" data-audio-path="../audios/services.mp3"><a> SERVICES</a></li>
+          <li class="tb-link" data-page="28" data-audio-path="../audios/products.mp3"><a> PRODUCTS</a></li>
+          <li class="tb-link" data-page="40" data-audio-path="../audios/contact_us.mp3"><a> CONTACT US</a></li> -->
+          <li class="tb-link" data-page="1"><a>Home</a></li>
+          <li class="tb-link" data-page="3"><a>About</a></li>
+          <li class="tb-link" data-page="4"><a>Applications</a></li>
+          <li class="tb-link" data-page="14"><a>Products</a></li>
+          <li class="tb-link" data-page="26"><a>Contact us</a></li>
+        </ul>
+      </nav>
+
+      <button id="shareBtn" class="share-btn" aria-label="Share this page">
+        <!-- Replace the previous SVG in your .share-btn with this: -->
+        <svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+          <defs>
+            <linearGradient id="shareGradient2" x1="0" y1="0" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#4aa2e0" />
+              <stop offset="1" stop-color="#43be9f" />
+            </linearGradient>
+          </defs>
+          <circle cx="15" cy="15" r="15" fill="url(#shareGradient2)" />
+          <g>
+            <circle cx="9" cy="15.5" r="2.5" fill="#fff" />
+            <circle cx="21" cy="8.5" r="2.5" fill="#fff" />
+            <circle cx="21" cy="21.5" r="2.5" fill="#fff" />
+            <path d="M11.2 14.2l7.6-4.2M11.2 16.8l7.6 4.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round" />
+            <path d="M11.2 14.2l7.6 13.1" opacity=".08" />
+          </g>
+        </svg>
+
+      </button>
+      <div class="share-menu" id="shareMenu" role="menu" aria-hidden="true">
+        <div class="share-link-row">
+          <input id="shareInput" type="text">
+          <button id="copyLinkBtn" class="copy-link-btn" role="menuitem">Copy Link</button>
+        </div>
+        <span class="copied-msg" id="copiedMsg">Copied!</span>
+      </div>
+
+
+      <!-- <div class="home-img-container">
+        <i class="fa-solid fa-house"></i>
+      </div> -->
+
+      <div class="full-screen">
+        <i class="fa-solid fa-expand"></i>
+      </div>
+      <div id="flipbook" class="ui-flipbook">
+
+        <!-- page 1 starts-->
+
+        <div class="page">
+          <img src="../images/bg/desktop/page_01.webp" alt="page1" class="background_image">
+          <img src="../images/page1/circle_f.webp" alt="circle products" class="page1-circle">
+          <img src="../logo.svg" alt="" class="page1-logo">
+          <img src="../images/page1/text1.webp" alt="text" class="page1Text">
+        </div>
+
+        <!-- page 1 ends -->
+
+        <!-- page 2 starts -->
+        
+        <div class="page">
+          <img src="../images/bg/desktop/page_02.webp" alt="page2" class="background_image">
+          <img src="../images/page2/page2Text.webp" alt="text" class="page2Text slide_up_image">
+        </div>
+
+        <!-- page 2 ends -->
+       
+    
+        <!-------------------------------- Page 3 starts  ------------------------------------------>
+
+         
+        <div class="page">
+          <img src="../images/bg/desktop/page_03.webp" alt="page3" class="background_image">
+          <img src="../images/page3/page3_content.webp" alt="about page" class="about_page_content slide_up_image">
+          <img src="../logo.svg" alt="" class="page3-logo slide_up_image">
+        </div>
+    
+   
+        <!-------------------------------- Page 3 ends  ------------------------------------------>
+
+        <!-------------------------------- Page 4 starts ------------------------------------------>
+     
+          
+        <div class="page">
+          <img src="../images/bg/desktop/page_04.webp" alt="page5" class="background_image">
+          <img src="../images/page4/table_of_contents.webp" alt="" class="table_of_contents fade_in_images">
+          <img src="../images/page4/nav_links.webp" alt="" class="page5_nav_links fade_in_images">
+          <div class="nav-links-container">
+            <a data-page="3" class="nav-links about-link"></a>
+            <a data-page="4" class="nav-links applications-link"></a>
+            <a data-page="6" class="nav-links services-link"></a>
+            <a data-page="14" class="nav-links products-link"></a>
+            <a data-page="26" class="nav-links contactus-link"></a>            
+          </div>
+          
+        </div>
+        <!-------------------------------- Page 4 ends  ------------------------------------------>
+
+        <!-------------------------------- Page 5  ------------------------------------------>
+
+        <div class="page">
+          <img src="../images/bg/desktop/page_05.webp" alt="" class="background_image">
+          <div class="services_grid_main">
+            <img src="../images/page5/pg_5_1.webp" alt="" class="services_img">
+            <img src="../images/page5/pg_5_2.webp" alt="" class="services_img">
+            <img src="../images/page5/pg_5_3.webp" alt="" class="services_img">
+            <img src="../images/page5/pg_5_4.webp" alt="" class="services_img">
+            <img src="../images/page5/pg_5_5.webp" alt="" class="services_img">
+            <img src="../images/page5/pg_5_6.webp" alt="" class="services_img">
+          </div>
+        </div>
+      
+        <!-------------------------------- Page 7------------------------------------------>
+        <div class="page">
+          <img src="../images/bg/desktop/page_06.webp" alt="" class="background_image">
+          <div class="services_grid_main">
+            <img src="../images/page6/page_6_1.webp" alt="" class="services_img">
+            <img src="../images/page6/page_6_2.webp" alt="" class="services_img">
+            <img src="../images/page6/page_6_3.webp" alt="" class="services_img">
+            <img src="../images/page6/page_6_4.webp" alt="" class="services_img">
+            <img src="../images/page6/page_6_5.webp" alt="" class="services_img">
+            <img src="../images/page6/page_6_6.webp" alt="" class="services_img">
+          </div>
+        </div>
+
+        <!-------------------------------- Page 8------------------------------------------>
+        <div class="page">
+          <img src="../images/bg/desktop/page_07.webp" alt="" class="background_image">
+           <div class="services_grid_main">
+            <img src="../images/page7/pg_7_1.webp" alt="" class="services_img">
+            <img src="../images/page7/pg_7_2.webp" alt="" class="services_img">
+            <img src="../images/page7/pg_7_3.webp" alt="" class="services_img">
+            <img src="../images/page7/pg_7_4.webp" alt="" class="services_img">
+            <img src="../images/page7/pg_7_5.webp" alt="" class="services_img">
+            <img src="../images/page7/pg_7_6.webp" alt="" class="services_img">
+          </div>
+        </div>
+        
+        <!-------------------------------- Page 9------------------------------------------>
+        <div class="page">
+          <img src="../images/bg/desktop/page_08.webp" alt="" class="background_image">
+           <div class="services_grid_main">
+            <img src="../images/page8/pg_8_1.webp" alt="" class="services_img">
+            <img src="../images/page8/pg_8_2.webp" alt="" class="services_img">
+            <img src="../images/page8/pg_8_3.webp" alt="" class="services_img">
+            <img src="../images/page8/pg_8_4.webp" alt="" class="services_img">
+            <img src="../images/page8/pg_8_5.webp" alt="" class="services_img">
+            <img src="../images/page8/pg_8_6.webp" alt="" class="services_img">
+          </div>
+        </div>
+
+        <!-------------------------------- Page 10------------------------------------------>
+        <div class="page">
+          <img src="../images/bg/desktop/page_09.webp" alt="" class="background_image">
+           <div class="services_grid_main">
+            <img src="../images/page9/pg_9_1.webp" alt="" class="services_img">
+            <img src="../images/page9/pg_9_2.webp" alt="" class="services_img">
+            <img src="../images/page9/pg_9_3.webp" alt="" class="services_img">
+            <img src="../images/page9/pg_9_4.webp" alt="" class="services_img">
+            <img src="../images/page9/pg_9_5.webp" alt="" class="services_img">
+            <img src="../images/page9/pg_9_6.webp" alt="" class="services_img">
+          </div>
+        </div>
+
+        <!-------------------------------- Page 11------------------------------------------>
+        <div class="page">
+          <img src="../images/bg/desktop/page_10.webp" alt="" class="background_image">
+           <div class="services_grid_main">
+            <img src="../images/page10/pg_10_1.webp" alt="" class="services_img">
+            <img src="../images/page10/pg_10_2.webp" alt="" class="services_img">
+            <img src="../images/page10/pg_10_3.webp" alt="" class="services_img">
+            <img src="../images/page10/pg_10_4.webp" alt="" class="services_img">
+            <img src="../images/page10/pg_10_5.webp" alt="" class="services_img">
+            <img src="../images/page10/pg_10_6.webp" alt="" class="services_img">
+          </div>
+        </div>
+
+        <!-------------------------------- Page 12------------------------------------------>
+        <div class="page">
+          <img src="../images/bg/desktop/page_11.webp" alt="" class="background_image">
+           <div class="services_grid_main">
+            <img src="../images/page11/pg_11_1.webp" alt="" class="services_img">
+            <img src="../images/page11/pg_11_2.webp" alt="" class="services_img">
+            <img src="../images/page11/pg_11_3.webp" alt="" class="services_img">
+            <img src="../images/page11/pg_11_4.webp" alt="" class="services_img">
+            <img src="../images/page11/pg_11_5.webp" alt="" class="services_img">
+            <img src="../images/page11/pg_11_6.webp" alt="" class="services_img">
+          </div>
+        </div>
+
+        <!-------------------------------- Page 13------------------------------------------>
+        <div class="page">
+          <img src="../images/bg/desktop/page_12.webp" alt="" class="background_image">
+           <div class="services_grid_main">
+            <img src="../images/page12/pg_12_1.webp" alt="" class="services_img">
+            <img src="../images/page12/pg_12_2.webp" alt="" class="services_img">
+            <img src="../images/page12/pg_12_3.webp" alt="" class="services_img">
+            <img src="../images/page12/pg_12_4.webp" alt="" class="services_img">
+            <img src="../images/page12/pg_12_5.webp" alt="" class="services_img">
+            <img src="../images/page12/pg_12_6.webp" alt="" class="services_img">
+          </div>
+        </div>
+
+        <!-------------------------------- Page 14------------------------------------------>
+        <div class="page">
+          <img src="../images/bg/desktop/page_13.webp" alt="" class="background_image">
+           <div class="services_grid_main">
+            <img src="../images/page13/pg_13_1.webp" alt="" class="services_img">
+            <img src="../images/page13/pg_13_2.webp" alt="" class="services_img">
+            <img src="../images/page13/pg_13_3.webp" alt="" class="services_img">
+            <img src="../images/page13/pg_13_4.webp" alt="" class="services_img">
+            <img src="../images/page13/pg_13_5.webp" alt="" class="services_img">
+            <img src="../images/page13/pg_13_6.webp" alt="" class="services_img">
+          </div>
+        </div>
+
+        <!-------------------------------- Page 15------------------------------------------>
+        <div class="page">
+          <img src="../images/bg/desktop/page_14.webp" alt="" class="background_image">
+          <div class="product-images-container page_14_img_holder">
+            <img src="../images/page14/pg_14_1.webp" alt="" class="product_info slide_up_image">
+            <img src="../images/page14/pg_14_2.webp" alt="" class="bottom_img_row slide_up_image">
+            <img src="../images/page14/pg_14_3.webp" alt="" class="bg_and_icons slide_up_image">
+            <img src="../images/page14/pg_14_4.webp" alt="" class="product_image slide_up_image" data-model-page="109_uc">
+          </div>
+        </div>
+
+        <!-------------------------------- Page 16------------------------------------------>
+        <div class="page">
+          <img src="../images/bg/desktop/page_15.webp" alt="" class="background_image">
+          <div class="product-images-container page_15_img_holder">
+            <img src="../images/page15/pg_15_1.webp" alt="" class="product_info slide_up_image">
+            <img src="../images/page15/pg_15_2.webp" alt="" class="bottom_img_row slide_up_image">
+            <img src="../images/page15/pg_15_3.webp" alt="" class="bg_and_icons slide_up_image">
+            <img src="../images/page15/pg_15_4.webp" alt="" class="product_image slide_up_image" data-model-page="109_uv_uc">
+          </div>
+        </div>
+
+        <!-------------------------------- Page 17------------------------------------------>
+        <div class="page">
+          <img src="../images/bg/desktop/page_16.webp" alt="" class="background_image">
+          <div class="product-images-container page_16_img_holder">
+            <img src="../images/page16/pg_16_1.webp" alt="" class="product_info slide_up_image">
+            <img src="../images/page16/pg_16_2.webp" alt="" class="bottom_img_row slide_up_image">
+            <img src="../images/page16/pg_16_3.webp" alt="" class="bg_and_icons slide_up_image">
+            <img src="../images/page16/pg_16_4.webp" alt="" class="product_image slide_up_image" data-model-page="1k_single_part_epoxy">
+          </div>
+        </div>
+
+        <!-------------------------------- Page 18------------------------------------------>
+        <div class="page">
+          <img src="../images/bg/desktop/page_17.webp" alt="" class="background_image">
+          <div class="product-images-container page_17_img_holder">
+            <img src="../images/page17/pg_17_1.webp" alt="" class="product_info slide_up_image">
+            <img src="../images/page17/pg_17_2.webp" alt="" class="bottom_img_row slide_up_image">
+            <img src="../images/page17/pg_17_3.webp" alt="" class="bg_and_icons slide_up_image">
+            <img src="../images/page17/pg_17_4.webp" alt="" class="product_image slide_up_image" data-model-page="tg_109">
+          </div>
+        </div>
+
+        <!-------------------------------- Page 19------------------------------------------>
+        <div class="page">
+          <img src="../images/bg/desktop/page_18.webp" alt="" class="background_image">
+          <div class="product-images-container page_18_img_holder">
+            <img src="../images/page18/pg_18_1.webp" alt="" class="product_info slide_up_image">
+            <img src="../images/page18/pg_18_2.webp" alt="" class="bottom_img_row slide_up_image">
+            <img src="../images/page18/pg_18_3.webp" alt="" class="bg_and_icons slide_up_image">
+            <img src="../images/page18/pg_18_4.webp" alt="" class="product_image slide_up_image" data-model-page="aluminium_putty">
+          </div>
+        </div>
+
+        <!-------------------------------- Page 20------------------------------------------>
+        <div class="page">
+          <img src="../images/bg/desktop/page_19.webp" alt="" class="background_image">
+          <div class="product-images-container page_19_img_holder">
+            <img src="../images/page19/pg_19_1.webp" alt="" class="product_info slide_up_image">
+            <img src="../images/page19/pg_19_2.webp" alt="" class="bottom_img_row slide_up_image">
+            <img src="../images/page19/pg_19_3.webp" alt="" class="bg_and_icons slide_up_image">
+            <img src="../images/page19/pg_19_4.webp" alt="" class="product_image slide_up_image" data-model-page="pre_applied_coating">
+          </div>
+        </div>
+
+        <!-------------------------------- Page 21------------------------------------------>
+        <div class="page">
+          <img src="../images/bg/desktop/page_20.webp" alt="" class="background_image">
+          <div class="product-images-container page_20_img_holder">
+            <img src="../images/page20/pg_20_1.webp" alt="" class="product_info slide_up_image">
+            <img src="../images/page20/pg_20_2.webp" alt="" class="bottom_img_row slide_up_image">
+            <img src="../images/page20/pg_20_3.webp" alt="" class="bg_and_icons slide_up_image">
+            <img src="../images/page20/pg_20_4.webp" alt="" class="product_image slide_up_image" data-model-page="11116_metal_expoxy">
+          </div>
+        </div>
+
+        <!-------------------------------- Page 22------------------------------------------>
+        <div class="page">
+          <img src="../images/bg/desktop/page_21.webp" alt="" class="background_image">
+          <div class="product-images-container page_21_img_holder">
+            <img src="../images/page21/pg_21_1.webp" alt="" class="product_info slide_up_image">
+            <img src="../images/page21/pg_21_2.webp" alt="" class="bottom_img_row slide_up_image">
+            <img src="../images/page21/pg_21_3.webp" alt="" class="bg_and_icons slide_up_image">
+            <img src="../images/page21/pg_21_4.webp" alt="" class="product_image slide_up_image" data-model-page="nylon">
+          </div>
+        </div>
+
+        <!-------------------------------- Page 23------------------------------------------>
+        <div class="page">
+          <img src="../images/bg/desktop/page_22.webp" alt="" class="background_image">
+          <div class="product-images-container page_22_img_holder">
+            <img src="../images/page22/pg_22_1.webp" alt="" class="product_info slide_up_image">
+            <img src="../images/page22/pg_22_2.webp" alt="" class="bottom_img_row slide_up_image">
+            <img src="../images/page22/pg_22_3.webp" alt="" class="bg_and_icons slide_up_image">
+            <img src="../images/page22/pg_22_4.webp" alt="" class="product_image slide_up_image" data-model-page="ms02_coating">
+          </div>
+        </div>
+
+        <!-------------------------------- Page 24------------------------------------------>
+        <div class="page">
+          <img src="../images/bg/desktop/page_23.webp" alt="" class="background_image">
+          <div class="product-images-container page_23_img_holder">
+            <img src="../images/page23/pg_23_1.webp" alt="" class="product_info slide_up_image">
+            <img src="../images/page23/pg_23_2.webp" alt="" class="bottom_img_row slide_up_image">
+            <img src="../images/page23/pg_23_3.webp" alt="" class="bg_and_icons slide_up_image">
+            <img src="../images/page23/pg_23_4.webp" alt="" class="product_image slide_up_image" data-model-page="high_temperature">
+          </div>
+        </div>
+        
+        <!-------------------------------- Page 25------------------------------------------>
+        <div class="page">
+          <img src="../images/bg/desktop/page_24.webp" alt="" class="background_image">
+          <div class="product-images-container page_24_img_holder">
+            <img src="../images/page24/pg_24_1.webp" alt="" class="product_info slide_up_image">
+            <img src="../images/page24/pg_24_2.webp" alt="" class="bottom_img_row slide_up_image">
+            <img src="../images/page24/pg_24_3.webp" alt="" class="bg_and_icons slide_up_image">
+            <img src="../images/page24/pg_24_4.webp" alt="" class="product_image slide_up_image" data-model-page="6838_high_strength">
+          </div>
+        </div>
+      
+
+        <!-------------------------------- Page 26------------------------------------------>
+        <div class="page">
+          <img src="../images/bg/desktop/page_25.webp" alt="" class="background_image">
+          <img src="../images/page25/thankyou.webp" alt="" class="thankyou_img fade_in_images">
+        </div>
+        
+        <!-------------------------------- Page 27------------------------------------------>
+        <div class="page">
+          <img src="../images/bg/desktop/page_26.webp" alt="" class="background_image">
+          <img src="../images/page26/contact_image.webp" alt="" class="contact_img fade_in_images">
+          <a href="https://www.oodabond.com/" class="contact-links website-link" target="_blank"></a>
+          <a href="tel:+917397375699" class="contact-links phone-link1" target="_blank"></a>
+          <a href="tel:+919840338011" class="contact-links phone-link2" target="_blank"></a>
+          <a href="https://maps.app.goo.gl/7B5RrtVwYdreoXLu6" class="contact-links map-link" target="_blank"></a>
+          <a href="mailto:ooagys@gmail.com" class="contact-links email-link1" target="_blank"></a>
+          <a href="mailto:customercare@oodabond.com" class="contact-links email-link2" target="_blank"></a>
+        </div>
+      
+
+
+
+
+        <a ignore="1" class="ui-arrow-control ui-arrow-next-page"></a>
+        <a ignore="1" class="ui-arrow-control ui-arrow-previous-page"></a>
+      </div>
+    </div>
+
+
+
+    <!-- <audio id="page-8audio">
+      <source src="../assets/voice/contactus.mp3" type="audio/mp3">
+    </audio> -->
+
+    <audio id="flipaudio" src="./pageflip.mp3"></audio>
+
+    <!-- controls -->
+    <div id="controls">
+      <div class="all">
+
+
+        <!-- zoom slider -->
+        <div id="zoom-slider-view" class="zoom-slider">
+          <div class="bg">
+            <div class="ui-slider" id="zoom-slider">
+              <div class="bar">
+                <div class="progress-width">
+                  <div class="progress">
+                    <div class="handler"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- / zoom slider -->
+      </div>
+
+      <div id="ui-icon-expand-options">
+        <a class="ui-icon show-hint">
+          <i class="fa fa-ellipsis-h"></i>
+        </a>
+      </div>
+
+    </div>
+
+    <!-- / controls -->
+
+    <!-- miniatures -->
+    <div id="miniatures" class="ui-miniatures-slider">
+    </div>
+    <!-- / miniatures -->
+  </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+
+  <script type="text/javascript">
+    // Change these settings
+
+    gsap.config({
+      nullTargetWarn: false
+    });
+
+    FlipbookSettings = {
+      options: {
+        width: 1100,
+        height: 690,
+        autoCenter: true,
+        pages: 8,
+        when: {
+          turning: function (e, page, view) {
+            var audio = document.getElementById("flipaudio");
+            audio.play();
+          }
+        },
+      },
+    };
+
+    $(window).load(function (event) {
+      $("#flipbook .page-1").addClass('animation-on');
+    });
+    $('.full-screen').on('click', function () {
+      window.parent.postMessage({ action: "toggleFullscreen" }, "*");
+    });
+
+    $('#flipbook').bind('turned', function (event, page, view) {
+      console.log(`event: ${event}`);
+      console.log(`view: ${view}`);
+      animateImages(view);
+      resetPageImages();
+    });
+
+    $('#flipbook').bind('turning', function (event, page, view) {
+      resetPageImages(); // Clear or reset before the page turns
+    });
+
+      $(document).ready(function () {
+      $('.nav-links, .tb-link').on('click', function (e) {
+        e.preventDefault(); // Prevent default anchor behavior
+        var pageNumber = $(this).data('page'); // Get page number
+        var audioPath = $(this).data('audio-path'); // Get audio path
+
+        // 1. Flip the page
+        $('#flipbook').turn('page', pageNumber);
+
+        if (pageNumber === 8 || pageNumber === 9) textAnimation();
+        else if (pageNumber === 10 || pageNumber === 11) {page23Animation(); textAnimation();}
+        else if (pageNumber === 26 || pageNumber === 27) page23Animation();
+        // if (pageNumber === 24 || pageNumber === 25) trigger3DAnimation(); 
+        // 2. Play the audio
+        if (audioPath) {
+          var audio = document.getElementById('infoAudio');
+          // Set new source if different
+          if (audio.src !== (location.origin + "/" + audioPath) && audio.src !== audioPath) {
+            audio.src = audioPath;
+          }
+          audio.currentTime = 0;
+          audio.play();
+        }
+      });
+    });
+
+    const popup_pgs = [4, 5, 6, 7, 8, 9, 10, 12, 13];
+    const slideIn_pgs = [1, 2, 3, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24];
+    const fadeIn_pgs = [4, 25, 26];
+
+    function animateImages(view) {
+      const [leftPage, rightPage] = view.toString().split(',').map(Number);
+
+      if (popup_pgs.includes(leftPage) || popup_pgs.includes(rightPage)) {popupImage(leftPage, rightPage);}
+      if (slideIn_pgs.includes(leftPage) || slideIn_pgs.includes(rightPage)) {slideUpImage(leftPage, rightPage);}
+      if (fadeIn_pgs.includes(leftPage) || fadeIn_pgs.includes(rightPage)) {fadeInImage(leftPage, rightPage);}
+    }
+
+    function popupImage(leftPage, rightPage){
+       gsap.fromTo(`.page-${leftPage} .services_grid_main img, .page-${rightPage} .services_grid_main img`,
+        { opacity: 0, scale: 0.5 },
+        {
+          opacity: 1,
+          scale: 1,
+          stagger: 0.2,
+          duration: 0.75,
+          ease: "power3.out"
+        }
+      );
+    }
+    
+    function slideUpImage(leftPage, rightPage){
+      gsap.fromTo(`.page-${leftPage} .slide_up_image, .page-${rightPage} .slide_up_image`,
+        { opacity: 0, y: 100 },
+        {
+          opacity: 1,
+          y: 0,
+          stagger: 0.2,
+          duration: 0.95,
+          ease: "power3.out"
+        }
+      );
+    }
+    
+    function fadeInImage(leftPage, rightPage){
+      gsap.fromTo(`.page-${leftPage} .fade_in_images, .page-${rightPage} .fade_in_images`,
+        { opacity: 0 },
+        {
+          opacity: 1,
+          stagger: 0.2,
+          duration: 0.95,
+          ease: "power3.out"
+        }
+      );
+    }
+
+    function resetPageImages() {
+      gsap.set('.services_grid_main img, .slide_up_image, .fade_in_images', { opacity: 0 });
+    }
+
+  </script>
+
+
+  <!-- <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.2.0/model-viewer.min.js  "></script> -->
+  <script type="text/javascript" src="../script.js"></script>
+  <script type="text/javascript" src="script.js"></script>
+
+
+
+</body>
+
+
+</html>
